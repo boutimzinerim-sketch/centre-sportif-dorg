@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/journal", "dest": "/journal.html" },
+    { "src": "/article", "dest": "/article.html" },
+    { "src": "/contact", "dest": "/contact.html" }
+  ]
+}
