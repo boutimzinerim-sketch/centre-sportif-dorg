@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centre Sportif Dorg - Contact &amp; Inscription</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#E6192B",
+          "background-dark": "#000000",
+          "surface": "#121212",
+          "muted": "#666666",
+          "accent": "#0F52FF",
+          "border-dark": "#333333",
+        },
+        fontFamily: {
+          "display": ["'Bebas Neue'", "sans-serif"],
+          "body": ["Inter", "sans-serif"],
+        },
+        borderRadius: { "DEFAULT": "0px", "sm": "0px", "lg": "0px", "xl": "0px" },
+        boxShadow: { 'hard': '8px 8px 0px #E6192B' }
+      },
+    },
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #000000; color: #FFFFFF; }
+  h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Bebas Neue', cursive; text-transform: uppercase; }
+
+  .form-field {
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #333333;
+    border-radius: 0;
+    color: #FFFFFF;
+    padding: 16px 0;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+    transition: none;
+  }
+  .form-field::placeholder { color: #666666; font-family: 'Bebas Neue', cursive; font-size: 1.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .form-field:focus { border-bottom: 4px solid #E6192B; }
+  .form-field.error { border-bottom: 4px solid #0F52FF !important; }
+  select.form-field { appearance: none; cursor: pointer; }
+  select.form-field option { color: black; background: white; font-family: Inter, sans-serif; font-size: 14px; text-transform: none; }
+
+  .btn-submit:hover { background-color: #FFFFFF; color: #000000; border-color: #000000; }
+  .btn-submit:active { transform: translate(4px, 4px); box-shadow: none !important; }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Chatbot */
+  #chatbot-window { display: none; }
+  #chatbot-window.open { display: flex; }
+  .chat-scroll::-webkit-scrollbar { width: 6px; }
+  .chat-scroll::-webkit-scrollbar-track { background: #000; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: #E6192B; }
+  @keyframes flash { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .animate-flash { animation: flash 1s steps(1) infinite; }
+
+  /* Success state */
+  #success-message { display: none; }
+  #success-message.show { display: flex; }
+</style>
+</head>
+<body class="bg-background-dark min-h-screen flex flex-col">
+
+<!-- Navigation -->
+<header class="flex items-center justify-between border-b-2 border-[#333] px-6 py-4 sticky top-0 z-50 bg-black">
+  <a href="index.html" class="flex items-center gap-3 text-white hover:text-primary group">
+    <span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+    <span class="font-display text-2xl tracking-wide pt-1">RETOUR</span>
+  </a>
+  <a href="index.html" class="font-display text-2xl tracking-wider text-white hover:text-primary">CENTRE SPORTIF DORG</a>
+  <div class="hidden md:flex items-center gap-6">
+    <a href="journal.html" class="text-muted hover:text-white text-sm font-bold uppercase tracking-widest">Le Journal</a>
+  </div>
+</header>
+
+<main class="flex-1 w-full max-w-[1600px] mx-auto">
+  <div class="flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
+
+    <!-- Left: Form -->
+    <section class="w-full lg:w-1/2 p-8 lg:p-16 xl:p-24 flex flex-col justify-center border-b-2 lg:border-b-0 lg:border-r-2 border-[#333]">
+      <div class="max-w-xl w-full mx-auto">
+        <div class="inline-block text-primary font-bold uppercase tracking-widest text-sm mb-4">NOUVEAU MEMBRE</div>
+        <h1 class="font-display text-6xl md:text-7xl lg:text-8xl mb-2 text-white">INSCRIPTION</h1>
+        <p class="text-muted text-lg mb-12 uppercase tracking-widest font-medium">PAS D'EXCUSES. QUE DES RÉSULTATS.</p>
+
+        <!-- Success message -->
+        <div id="success-message" class="flex-col items-center py-16 text-center">
+          <span class="material-symbols-outlined text-primary text-7xl mb-6" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <h2 class="font-display text-5xl text-white mb-4">BIENVENUE AU COMBAT !</h2>
+          <p class="text-muted mb-8">Votre inscription a été reçue. Nous vous contacterons dans les 24h pour confirmer votre première session.</p>
+          <a href="index.html" class="font-display text-2xl bg-primary text-white px-8 py-3 border-4 border-primary hover:bg-white hover:text-black tracking-widest">RETOUR À L'ACCUEIL</a>
+        </div>
+
+        <form id="inscription-form" onsubmit="handleSubmit(event)" class="space-y-8" novalidate>
+          <div class="relative">
+            <input class="form-field" id="nom" name="nom" placeholder="NOM COMPLET" type="text" required/>
+            <div class="error-msg hidden text-accent text-sm font-bold uppercase tracking-wider mt-1">NOM REQUIS.</div>
+          </div>
+          <div class="relative">
+            <input class="form-field" id="email" name="email" placeholder="ADRESSE EMAIL" type="email" required/>
+            <div class="error-msg hidden text-accent text-sm font-bold uppercase tracking-wider mt-1">EMAIL INVALIDE.</div>
+          </div>
+          <div class="relative">
+            <input class="form-field" id="telephone" name="telephone" placeholder="TÉLÉPHONE" type="tel"/>
+          </div>
+          <div class="relative">
+            <select class="form-field text-muted font-display text-2xl tracking-wider" id="objectif" name="objectif" required>
+              <option disabled selected value="">OBJECTIF PRINCIPAL</option>
+              <option value="boxe">Boxe / Combat</option>
+              <option value="hiit">Conditioning / HIIT</option>
+              <option value="force">Force / Musculation</option>
+              <option value="perte">Perte de poids</option>
+            </select>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-muted">
+              <span class="material-symbols-outlined">expand_more</span>
+            </div>
+            <div class="error-msg hidden text-accent text-sm font-bold uppercase tracking-wider mt-1">SÉLECTION REQUISE.</div>
+          </div>
+          <div class="relative">
+            <select class="form-field text-muted font-display text-2xl tracking-wider" id="cours" name="cours">
+              <option disabled selected value="">COURS SOUHAITÉ</option>
+              <option value="boxe-hiit">Boxe-HIIT (Lun/Mer/Ven 07h00)</option>
+              <option value="boxe-hiit-soir">Boxe-HIIT (Lun/Mer/Ven 18h30)</option>
+              <option value="full-body">Full Body Workout</option>
+              <option value="kick-boxing">Kick Boxing</option>
+            </select>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-muted">
+              <span class="material-symbols-outlined">expand_more</span>
+            </div>
+          </div>
+          <div class="pt-8">
+            <button class="btn-submit w-full h-[80px] bg-primary text-white font-display text-4xl tracking-[0.1em] border-4 border-transparent flex items-center justify-center gap-4 shadow-hard" type="submit">
+              <span id="btn-text">REJOINDRE LE COMBAT</span>
+              <span id="btn-icon" class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">sports_martial_arts</span>
+            </button>
+          </div>
+          <p class="text-center text-muted text-sm">Déjà membre ? <button type="button" onclick="history.back()" class="text-primary font-bold hover:underline">Retour</button></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right: Info -->
+    <section class="w-full lg:w-1/2 p-8 lg:p-16 xl:p-24 flex flex-col justify-center bg-surface relative overflow-hidden">
+      <!-- Decorative BG text -->
+      <div class="absolute -right-20 -bottom-20 text-[300px] text-[#333] opacity-10 font-display leading-none select-none pointer-events-none">DORG</div>
+
+      <div class="max-w-xl w-full mx-auto relative z-10">
+        <h2 class="font-display text-5xl md:text-6xl mb-12 text-white border-b-4 border-primary inline-block pb-2">LE DOJO</h2>
+        <div class="space-y-6">
+
+          <!-- Address -->
+          <div class="border-2 border-[#333] p-6 md:p-8 hover:border-white group bg-background-dark">
+            <div class="flex items-start gap-6">
+              <div class="w-14 h-14 bg-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white text-3xl">location_on</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl mb-2 text-white">LOCALISATION</h3>
+                <p class="text-lg text-gray-300 mb-1">14 Rue de la Forge</p>
+                <p class="text-lg text-gray-300 mb-4">75011 Paris, France</p>
+                <a class="inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm hover:text-white" href="#">
+                  VOIR SUR LA CARTE <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="border-2 border-[#333] p-6 md:p-8 hover:border-white bg-background-dark">
+            <div class="flex items-start gap-6">
+              <div class="w-14 h-14 bg-[#333] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white text-3xl">schedule</span>
+              </div>
+              <div class="w-full">
+                <h3 class="font-display text-3xl mb-4 text-white">HEURES D'OUVERTURE</h3>
+                <ul class="space-y-3">
+                  <li class="flex justify-between border-b border-[#333] pb-2">
+                    <span class="text-muted font-bold uppercase tracking-wider">LUN - VEN</span>
+                    <span class="text-white font-mono text-lg">06:00 - 23:00</span>
+                  </li>
+                  <li class="flex justify-between border-b border-[#333] pb-2">
+                    <span class="text-muted font-bold uppercase tracking-wider">SAMEDI</span>
+                    <span class="text-white font-mono text-lg">08:00 - 20:00</span>
+                  </li>
+                  <li class="flex justify-between pb-2">
+                    <span class="text-muted font-bold uppercase tracking-wider">DIMANCHE</span>
+                    <span class="text-primary font-bold uppercase tracking-wider">FERMÉ</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="border-2 border-[#333] p-6 md:p-8 hover:border-white bg-background-dark">
+            <div class="flex items-start gap-6">
+              <div class="w-14 h-14 bg-[#333] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white text-3xl">call</span>
+              </div>
+              <div>
+                <h3 class="font-display text-3xl mb-2 text-white">CONTACT DIRECT</h3>
+                <p class="text-2xl font-mono text-white mb-2">+33 1 45 67 89 00</p>
+                <p class="text-muted text-sm uppercase tracking-wider">URGENCES ET RÉSERVATIONS VIP UNIQUEMENT</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing reminder -->
+          <div class="bg-primary p-6 border-4 border-primary">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-3xl text-black mb-1">TARIF UNIQUE</h3>
+                <p class="text-black/70 font-bold uppercase tracking-wider text-sm">TOUS PROGRAMMES INCLUS</p>
+              </div>
+              <div class="font-display text-6xl text-black">45€<span class="text-2xl">/MO</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- AI Chatbot -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+  <div id="chatbot-window" class="flex-col w-[340px] h-[480px] bg-black border-4 border-[#333] shadow-[8px_8px_0px_#E6192B]">
+    <div class="h-14 border-b-4 border-[#333] bg-surface flex items-center justify-between px-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">🥊</span>
+        <h2 class="font-display text-xl tracking-wider pt-1">AI COMBAT BOT</h2>
+      </div>
+      <button onclick="toggleChat()" class="text-muted hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 flex flex-col gap-4" style="height: calc(480px - 56px - 68px);">
+      <div class="flex flex-col gap-1 max-w-[85%] self-start">
+        <div class="bg-surface border-2 border-[#333] p-3 text-xs font-body uppercase tracking-wider leading-relaxed">
+          BESOIN D'AIDE POUR REMPLIR LE FORMULAIRE ? JE SUIS LÀ.
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 self-start w-full pr-6">
+        <button onclick="sendQuickReply('Quel cours me conseilles-tu ?')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">QUEL COURS CHOISIR ?</button>
+        <button onclick="sendQuickReply('Voir les tarifs')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">VOIR LES TARIFS</button>
+      </div>
+    </div>
+    <div class="p-3 border-t-4 border-[#333] shrink-0">
+      <form onsubmit="sendMessage(event)" class="flex gap-2">
+        <input id="chat-input" class="flex-1 bg-transparent border-b-2 border-[#333] focus:border-primary px-0 py-2 text-xs font-body uppercase tracking-wider text-white placeholder-muted focus:outline-none" placeholder="TAPER VOTRE MESSAGE..." type="text"/>
+        <button type="submit" class="w-10 h-10 bg-primary flex items-center justify-center hover:bg-white hover:text-black shrink-0">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <button onclick="toggleChat()" class="w-16 h-16 bg-primary border-4 border-black shadow-[4px_4px_0px_#000000] flex items-center justify-center text-3xl hover:bg-white hover:border-primary">
+    🥊
+  </button>
+</div>
+
+<script>
+function toggleMenu() {}
+
+// Form validation and submission
+function handleSubmit(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Clear errors
+  document.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.form-field').forEach(el => el.classList.remove('error'));
+
+  const nom = document.getElementById('nom');
+  const email = document.getElementById('email');
+  const objectif = document.getElementById('objectif');
+
+  if (!nom.value.trim()) {
+    nom.classList.add('error');
+    nom.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email.value)) {
+    email.classList.add('error');
+    email.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }
+
+  if (!objectif.value) {
+    objectif.classList.add('error');
+    objectif.parentElement.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Simulate submission
+  const btn = document.querySelector('.btn-submit');
+  document.getElementById('btn-text').textContent = 'ENVOI EN COURS...';
+  document.getElementById('btn-icon').textContent = 'hourglass_top';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('inscription-form').style.display = 'none';
+    document.getElementById('success-message').classList.add('show');
+  }, 1500);
+}
+
+// Chatbot
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+}
+
+function addMessage(text, isUser = false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `flex flex-col gap-1 max-w-[85%] ${isUser ? 'self-end items-end' : 'self-start'}`;
+  div.innerHTML = `<div class="${isUser ? 'bg-primary text-white' : 'bg-surface border-2 border-[#333]'} p-3 text-xs font-body uppercase tracking-wider leading-relaxed">${text}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = 'typing';
+  div.className = 'flex flex-col gap-1 max-w-[85%] self-start';
+  div.innerHTML = '<div class="bg-surface border-2 border-[#333] p-3 flex items-center h-10"><span class="text-primary animate-flash text-lg leading-none">█</span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const t = document.getElementById('typing'); if (t) t.remove();
+}
+
+const botReplies = {
+  'quel cours': 'Si tu débutes → <strong class="text-primary">FULL BODY</strong>. Si tu veux transpirer → <strong class="text-primary">BOXE-HIIT</strong>. Si tu veux maîtriser la technique → <strong class="text-primary">KICK BOXING</strong>.',
+  'tarif': 'Tous nos programmes sont à <strong class="text-primary">45€/mois</strong> sans engagement. Un seul abonnement pour tous les cours.',
+};
+
+function sendQuickReply(text) {
+  addMessage(text, true);
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    const lower = text.toLowerCase();
+    let reply = 'Pour plus d\'info : <strong class="text-primary">+33 1 45 67 89 00</strong>';
+    for (const [key, val] of Object.entries(botReplies)) {
+      if (lower.includes(key)) { reply = val; break; }
+    }
+    addMessage(reply);
+  }, 800);
+}
+
+function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage(msg, true);
+  input.value = '';
+  sendQuickReply(msg);
+}
+</script>
+</body>
+</html>

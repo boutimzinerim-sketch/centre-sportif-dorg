@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centre Sportif Dorg - Accueil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#E6192B",
+          "background-dark": "#000000",
+          "surface": "#121212",
+          "muted": "#666666",
+          "accent": "#0F52FF",
+        },
+        fontFamily: {
+          "display": ["Bebas Neue", "sans-serif"],
+          "body": ["Inter", "sans-serif"],
+        },
+        borderRadius: { "DEFAULT": "0px", "sm": "0px", "lg": "0px", "xl": "0px", "full": "0px" },
+        boxShadow: { 'hard': '8px 8px 0px #E6192B' }
+      },
+    },
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #000000; color: #FFFFFF; }
+  h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Bebas Neue', cursive; text-transform: uppercase; }
+  .marquee-container { overflow: hidden; white-space: nowrap; width: 100%; }
+  .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .course-card { transition: none; }
+  .course-card:hover {
+    box-shadow: 8px 8px 0px #E6192B;
+    border-color: #FFFFFF;
+    transform: translate(-4px, -4px);
+  }
+  .course-card:hover .btn-reserve { background-color: #0F52FF; color: #FFFFFF; border-color: #0F52FF; }
+  nav a.active { color: #E6192B !important; border-bottom: 4px solid #E6192B; }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Scroll animations */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Stats counter */
+  .stat-number { font-family: 'Bebas Neue', cursive; font-size: 5rem; line-height: 1; color: #E6192B; }
+
+  /* Chatbot */
+  #chatbot-window { display: none; }
+  #chatbot-window.open { display: flex; }
+  .chat-scroll::-webkit-scrollbar { width: 6px; }
+  .chat-scroll::-webkit-scrollbar-track { background: #000; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: #E6192B; }
+  @keyframes flash { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .animate-flash { animation: flash 1s steps(1) infinite; }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.02;
+  }
+</style>
+</head>
+<body class="bg-background-dark min-h-screen flex flex-col overflow-x-hidden text-white selection:bg-primary selection:text-white">
+
+<!-- Navigation -->
+<div class="relative flex w-full flex-col z-50 border-b-4 border-surface sticky top-0 bg-black">
+  <header class="flex items-center justify-between whitespace-nowrap px-6 py-4 md:px-10">
+    <a href="index.html" class="flex items-center gap-4 text-white">
+      <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1; font-size: 32px;">sports_mma</span>
+      <h2 class="font-display text-2xl tracking-widest pt-1">CS DORG</h2>
+    </a>
+    <div class="hidden md:flex flex-1 justify-end gap-8">
+      <nav class="flex items-center gap-9">
+        <a class="active text-sm font-bold uppercase tracking-widest hover:text-primary py-1" href="index.html">Accueil</a>
+        <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary py-1" href="journal.html">Le Journal</a>
+        <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary py-1" href="contact.html">Contact</a>
+      </nav>
+      <div class="flex gap-4">
+        <a href="contact.html" class="font-display text-xl bg-primary text-white px-6 py-2 border-2 border-primary hover:bg-white hover:text-black tracking-widest">S'INSCRIRE</a>
+        <button onclick="openLoginModal()" class="font-display text-xl bg-transparent text-white px-6 py-2 border-2 border-white hover:bg-white hover:text-black tracking-widest">SE CONNECTER</button>
+      </div>
+    </div>
+    <button id="menu-toggle" onclick="toggleMenu()" class="md:hidden text-white">
+      <span class="material-symbols-outlined" style="font-size: 32px;">menu</span>
+    </button>
+  </header>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="flex-col border-t-2 border-surface px-6 py-4 gap-4 bg-black md:hidden">
+    <a href="index.html" class="font-display text-2xl text-primary tracking-widest">ACCUEIL</a>
+    <a href="journal.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">LE JOURNAL</a>
+    <a href="contact.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">CONTACT</a>
+    <a href="contact.html" class="font-display text-2xl bg-primary text-white px-4 py-2 text-center mt-2">S'INSCRIRE</a>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center p-6 text-center border-b-4 border-surface overflow-hidden">
+  <div class="absolute inset-0 z-0 opacity-40">
+    <img alt="Dark boxing gym background" class="w-full h-full object-cover grayscale mix-blend-overlay" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1920&q=80"/>
+  </div>
+  <div class="relative z-10 flex flex-col items-center max-w-5xl mx-auto gap-8">
+    <div class="inline-block bg-primary text-white font-display text-xl px-4 py-1 tracking-widest mb-4 reveal">PARIS · DEPUIS 2010</div>
+    <h1 class="font-display text-[64px] leading-[0.85] tracking-tight md:text-[120px] text-white break-words w-full reveal">
+      REJOIGNEZ<br/>NOTRE<br/>COMMUNAUTÉ <span class="text-primary inline-block">🥊</span>
+    </h1>
+    <p class="text-muted text-lg max-w-xl tracking-wider reveal">Le centre de boxe et d'arts martiaux le plus intense de Paris. Pas d'excuses. Que des résultats.</p>
+    <div class="flex flex-col sm:flex-row gap-4 mt-4 reveal">
+      <a href="contact.html" class="font-display text-3xl md:text-4xl bg-primary text-white px-12 py-4 border-4 border-primary hover:bg-white hover:text-black hover:border-white shadow-[8px_8px_0px_#ffffff] hover:shadow-[8px_8px_0px_#e6192a] tracking-widest">S'INSCRIRE MAINTENANT</a>
+      <a href="journal.html" class="font-display text-3xl md:text-4xl bg-transparent text-white px-12 py-4 border-4 border-white hover:bg-white hover:text-black tracking-widest">LE JOURNAL</a>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="mt-8 animate-bounce text-muted">
+      <span class="material-symbols-outlined" style="font-size: 40px;">expand_more</span>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<section class="relative w-full border-b-4 border-surface bg-primary py-4 overflow-hidden h-[100px] flex items-center">
+  <div class="marquee-container">
+    <div class="marquee-content font-display text-5xl md:text-7xl tracking-widest text-black flex gap-8">
+      <span>SANG. SUEUR. SUCCÈS. // </span>
+      <span>SANS EXCUSES. // </span>
+      <span>FORGED NOT RENDERED. // </span>
+      <span>SANG. SUEUR. SUCCÈS. // </span>
+      <span>SANS EXCUSES. // </span>
+      <span>FORGED NOT RENDERED. // </span>
+      <span>SANG. SUEUR. SUCCÈS. // </span>
+      <span>SANS EXCUSES. // </span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 px-6 md:px-10 border-b-4 border-surface">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-0">
+    <div class="border-r-4 border-surface p-8 text-center reveal">
+      <div class="stat-number" id="stat-membres">0</div>
+      <div class="font-display text-xl tracking-widest text-muted mt-2">MEMBRES</div>
+    </div>
+    <div class="md:border-r-4 border-surface p-8 text-center reveal">
+      <div class="stat-number" id="stat-coachs">0</div>
+      <div class="font-display text-xl tracking-widest text-muted mt-2">COACHS EXPERTS</div>
+    </div>
+    <div class="border-r-4 border-surface p-8 text-center border-t-4 md:border-t-0 reveal">
+      <div class="stat-number" id="stat-cours">0</div>
+      <div class="font-display text-xl tracking-widest text-muted mt-2">COURS / SEMAINE</div>
+    </div>
+    <div class="p-8 text-center border-t-4 md:border-t-0 reveal">
+      <div class="stat-number" id="stat-annees">0</div>
+      <div class="font-display text-xl tracking-widest text-muted mt-2">ANS D'EXPÉRIENCE</div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses Grid -->
+<section class="py-24 px-6 md:px-10 max-w-7xl mx-auto w-full">
+  <div class="mb-16 reveal">
+    <div class="inline-block text-primary font-bold uppercase tracking-widest text-sm mb-4">NOS PROGRAMMES</div>
+    <h2 class="font-display text-5xl md:text-7xl mb-4 text-white">ENTRAÎNEMENT D'ÉLITE</h2>
+    <div class="w-24 h-2 bg-primary"></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="course-card bg-surface border-2 border-surface p-8 flex flex-col h-[500px] justify-between group reveal">
+      <div>
+        <span class="text-muted font-bold tracking-widest text-sm uppercase mb-4 block">Conditionnement</span>
+        <h3 class="font-display text-5xl mb-2 text-white">FULL BODY<br/>WORKOUT</h3>
+        <p class="text-muted mt-4 leading-relaxed">Forgez un physique d'acier. Force, endurance, puissance brute. Programme complet pour tous niveaux.</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl mb-6 text-white border-t-2 border-[#333] pt-4">45€ <span class="text-xl text-muted">/ MOIS</span></div>
+        <a href="contact.html" class="btn-reserve w-full font-display text-2xl bg-white text-black py-4 border-2 border-white tracking-widest uppercase block text-center">RÉSERVER</a>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="course-card bg-surface border-2 border-surface p-8 flex flex-col h-[500px] justify-between group reveal">
+      <div>
+        <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4 block">Intensité Max ⭐</span>
+        <h3 class="font-display text-5xl mb-2 text-white">BOXE-HIIT</h3>
+        <p class="text-muted mt-4 leading-relaxed">Intervalles haute intensité couplés à la technique de frappe. Le programme le plus demandé.</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl mb-6 text-white border-t-2 border-[#333] pt-4">45€ <span class="text-xl text-muted">/ MOIS</span></div>
+        <a href="contact.html" class="btn-reserve w-full font-display text-2xl bg-white text-black py-4 border-2 border-white tracking-widest uppercase block text-center">RÉSERVER</a>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="course-card bg-surface border-2 border-surface p-8 flex flex-col h-[500px] justify-between group md:col-span-2 lg:col-span-1 reveal">
+      <div>
+        <span class="text-muted font-bold tracking-widest text-sm uppercase mb-4 block">Technique</span>
+        <h3 class="font-display text-5xl mb-2 text-white">KICK<br/>BOXING</h3>
+        <p class="text-muted mt-4 leading-relaxed">Maîtrisez l'art des huit membres. Discipline et impact. Apprentissage de la technique avancée.</p>
+      </div>
+      <div>
+        <div class="font-display text-4xl mb-6 text-white border-t-2 border-[#333] pt-4">45€ <span class="text-xl text-muted">/ MOIS</span></div>
+        <a href="contact.html" class="btn-reserve w-full font-display text-2xl bg-white text-black py-4 border-2 border-white tracking-widest uppercase block text-center">RÉSERVER</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule Section -->
+<section class="py-16 px-6 md:px-10 border-t-4 border-b-4 border-surface bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-12 reveal">
+      <div class="inline-block text-primary font-bold uppercase tracking-widest text-sm mb-4">PLANNING HEBDOMADAIRE</div>
+      <h2 class="font-display text-5xl md:text-6xl text-white">PROGRAMME DES COURS</h2>
+      <div class="w-24 h-2 bg-primary mt-4"></div>
+    </div>
+    <div class="overflow-x-auto reveal">
+      <table class="w-full border-collapse min-w-[600px]">
+        <thead>
+          <tr class="border-b-4 border-primary">
+            <th class="font-display text-xl text-left py-4 px-4 text-muted tracking-widest">HEURE</th>
+            <th class="font-display text-xl text-left py-4 px-4 text-white tracking-widest">LUNDI</th>
+            <th class="font-display text-xl text-left py-4 px-4 text-white tracking-widest">MERCREDI</th>
+            <th class="font-display text-xl text-left py-4 px-4 text-white tracking-widest">VENDREDI</th>
+            <th class="font-display text-xl text-left py-4 px-4 text-white tracking-widest">SAMEDI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b-2 border-[#333] hover:bg-[#1a1a1a] group">
+            <td class="font-display text-2xl py-5 px-4 text-muted">07:00</td>
+            <td class="py-5 px-4"><span class="bg-primary text-white font-display text-lg px-3 py-1 tracking-wider">BOXE-HIIT</span></td>
+            <td class="py-5 px-4"><span class="bg-primary text-white font-display text-lg px-3 py-1 tracking-wider">BOXE-HIIT</span></td>
+            <td class="py-5 px-4 text-muted font-display text-lg">—</td>
+            <td class="py-5 px-4"><span class="bg-[#333] text-white font-display text-lg px-3 py-1 tracking-wider">FULL BODY</span></td>
+          </tr>
+          <tr class="border-b-2 border-[#333] hover:bg-[#1a1a1a]">
+            <td class="font-display text-2xl py-5 px-4 text-muted">12:00</td>
+            <td class="py-5 px-4"><span class="bg-[#333] text-white font-display text-lg px-3 py-1 tracking-wider">FULL BODY</span></td>
+            <td class="py-5 px-4 text-muted font-display text-lg">—</td>
+            <td class="py-5 px-4"><span class="bg-[#333] text-white font-display text-lg px-3 py-1 tracking-wider">FULL BODY</span></td>
+            <td class="py-5 px-4"><span class="bg-accent text-white font-display text-lg px-3 py-1 tracking-wider">KICK BOX</span></td>
+          </tr>
+          <tr class="border-b-2 border-[#333] hover:bg-[#1a1a1a]">
+            <td class="font-display text-2xl py-5 px-4 text-muted">18:30</td>
+            <td class="py-5 px-4"><span class="bg-accent text-white font-display text-lg px-3 py-1 tracking-wider">KICK BOX</span></td>
+            <td class="py-5 px-4"><span class="bg-primary text-white font-display text-lg px-3 py-1 tracking-wider">BOXE-HIIT</span></td>
+            <td class="py-5 px-4"><span class="bg-primary text-white font-display text-lg px-3 py-1 tracking-wider">BOXE-HIIT</span></td>
+            <td class="py-5 px-4 text-muted font-display text-lg">—</td>
+          </tr>
+          <tr class="hover:bg-[#1a1a1a]">
+            <td class="font-display text-2xl py-5 px-4 text-muted">20:00</td>
+            <td class="py-5 px-4"><span class="bg-[#333] text-white font-display text-lg px-3 py-1 tracking-wider">FULL BODY</span></td>
+            <td class="py-5 px-4"><span class="bg-accent text-white font-display text-lg px-3 py-1 tracking-wider">KICK BOX</span></td>
+            <td class="py-5 px-4"><span class="bg-accent text-white font-display text-lg px-3 py-1 tracking-wider">KICK BOX</span></td>
+            <td class="py-5 px-4 text-muted font-display text-lg">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-8 flex gap-6 flex-wrap">
+      <div class="flex items-center gap-2"><span class="w-4 h-4 bg-primary inline-block"></span><span class="text-sm text-muted uppercase tracking-wider font-bold">Boxe-HIIT</span></div>
+      <div class="flex items-center gap-2"><span class="w-4 h-4 bg-[#333] inline-block"></span><span class="text-sm text-muted uppercase tracking-wider font-bold">Full Body</span></div>
+      <div class="flex items-center gap-2"><span class="w-4 h-4 bg-accent inline-block"></span><span class="text-sm text-muted uppercase tracking-wider font-bold">Kick Boxing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-24 px-6 md:px-10 border-b-4 border-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-12 reveal">
+      <div class="inline-block text-primary font-bold uppercase tracking-widest text-sm mb-4">ILS NOUS FONT CONFIANCE</div>
+      <h2 class="font-display text-5xl md:text-6xl text-white">TÉMOIGNAGES</h2>
+      <div class="w-24 h-2 bg-primary mt-4"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-surface border-4 border-[#333] p-8 shadow-[8px_8px_0px_#E6192B] reveal">
+        <div class="font-display text-6xl text-primary mb-4">"</div>
+        <p class="text-gray-300 leading-relaxed mb-6">CS Dorg m'a complètement transformé. En 3 mois j'ai perdu 12kg et gagné une confiance en moi incroyable. Les coachs sont d'un niveau exceptionnel.</p>
+        <div class="border-t-2 border-[#333] pt-4">
+          <div class="font-display text-2xl text-white">THOMAS M.</div>
+          <div class="text-primary text-sm font-bold uppercase tracking-widest">Membre depuis 2022</div>
+        </div>
+      </div>
+      <div class="bg-surface border-4 border-[#333] p-8 reveal" style="margin-top: 2rem;">
+        <div class="font-display text-6xl text-primary mb-4">"</div>
+        <p class="text-gray-300 leading-relaxed mb-6">La meilleure salle de Paris sans hésitation. L'ambiance est unique — intense, respectueuse, motivante. Je n'échangerais pour rien au monde.</p>
+        <div class="border-t-2 border-[#333] pt-4">
+          <div class="font-display text-2xl text-white">SARAH K.</div>
+          <div class="text-primary text-sm font-bold uppercase tracking-widest">Membre depuis 2021</div>
+        </div>
+      </div>
+      <div class="bg-surface border-4 border-[#333] p-8 shadow-[8px_8px_0px_#0F52FF] reveal">
+        <div class="font-display text-6xl text-primary mb-4">"</div>
+        <p class="text-gray-300 leading-relaxed mb-6">Le Boxe-HIIT de Coach Dorg est un autre niveau. Je pensais être en forme avant — j'avais tort. Programme brutal mais efficace à 200%.</p>
+        <div class="border-t-2 border-[#333] pt-4">
+          <div class="font-display text-2xl text-white">MARC D.</div>
+          <div class="text-primary text-sm font-bold uppercase tracking-widest">Membre depuis 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-24 px-6 md:px-10 bg-primary text-black text-center border-b-4 border-black">
+  <h2 class="font-display text-[60px] md:text-[100px] leading-none mb-6 reveal">PRÊT À CHANGER ?</h2>
+  <p class="font-bold text-lg uppercase tracking-widest mb-10 reveal">Rejoignez plus de 1500 membres qui ont choisi l'intensité.</p>
+  <a href="contact.html" class="font-display text-3xl bg-black text-white px-16 py-6 border-4 border-black shadow-[8px_8px_0px_#000] hover:bg-white hover:text-black hover:shadow-none tracking-widest inline-block reveal">COMMENCER MAINTENANT</a>
+</section>
+
+<!-- Footer -->
+<footer class="border-t-4 border-surface bg-surface py-20 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1; font-size: 32px;">sports_mma</span>
+          <span class="font-display text-3xl tracking-widest">CS DORG</span>
+        </div>
+        <p class="text-muted leading-relaxed">Le centre de combat et de conditionnement physique le plus intensif de Paris. Brutal by design.</p>
+      </div>
+      <div>
+        <h4 class="font-display text-2xl tracking-widest mb-6 border-b-4 border-primary pb-2 inline-block">NAVIGATION</h4>
+        <ul class="space-y-3">
+          <li><a href="index.html" class="text-muted hover:text-primary font-bold uppercase tracking-wider text-sm">Accueil</a></li>
+          <li><a href="journal.html" class="text-muted hover:text-primary font-bold uppercase tracking-wider text-sm">Le Journal</a></li>
+          <li><a href="article.html" class="text-muted hover:text-primary font-bold uppercase tracking-wider text-sm">Article Boxe-HIIT</a></li>
+          <li><a href="contact.html" class="text-muted hover:text-primary font-bold uppercase tracking-wider text-sm">Contact & Inscription</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-2xl tracking-widest mb-6 border-b-4 border-primary pb-2 inline-block">CONTACT</h4>
+        <div class="space-y-4 text-muted">
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">location_on</span><span>14 Rue de la Forge, 75011 Paris</span></div>
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">call</span><span>+33 1 45 67 89 00</span></div>
+          <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">schedule</span><span>Lun-Ven: 06h00 - 23h00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t-2 border-[#333] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <h2 class="font-display text-[60px] md:text-[100px] leading-[0.8] text-[#333] opacity-40 select-none">PAS D'EXCUSES.</h2>
+      <p class="text-muted text-sm tracking-widest uppercase">© 2024 Centre Sportif Dorg. Brutal by design.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- AI Chatbot -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+  <!-- Chat window -->
+  <div id="chatbot-window" class="flex-col w-[340px] h-[480px] bg-black border-4 border-[#333] shadow-[8px_8px_0px_#E6192B]">
+    <div class="h-14 border-b-4 border-[#333] bg-surface flex items-center justify-between px-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">🥊</span>
+        <h2 class="font-display text-xl tracking-wider pt-1">AI COMBAT BOT</h2>
+      </div>
+      <button onclick="toggleChat()" class="text-muted hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 flex flex-col gap-4" style="height: calc(480px - 56px - 68px);">
+      <div class="flex flex-col gap-1 max-w-[85%] self-start">
+        <div class="bg-surface border-2 border-[#333] p-3 text-xs font-body uppercase tracking-wider leading-relaxed">
+          PRÊT À MONTER SUR LE RING ? JE PEUX T'AIDER À RÉSERVER OU RÉPONDRE À TES QUESTIONS.
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 self-start w-full pr-6">
+        <button onclick="sendQuickReply('Réserver Boxe-HIIT')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">RÉSERVER BOXE-HIIT</button>
+        <button onclick="sendQuickReply('Réserver Kick Boxing')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">RÉSERVER KICK BOXING</button>
+        <button onclick="sendQuickReply('Voir les tarifs')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">VOIR LES TARIFS</button>
+      </div>
+    </div>
+    <div class="p-3 border-t-4 border-[#333] shrink-0">
+      <form onsubmit="sendMessage(event)" class="flex gap-2">
+        <input id="chat-input" class="flex-1 bg-transparent border-b-2 border-[#333] focus:border-primary px-0 py-2 text-xs font-body uppercase tracking-wider text-white placeholder-muted focus:outline-none" placeholder="TAPER VOTRE MESSAGE..." type="text"/>
+        <button type="submit" class="w-10 h-10 bg-primary flex items-center justify-center hover:bg-white hover:text-black shrink-0">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- Launcher -->
+  <button onclick="toggleChat()" id="chat-launcher" class="w-16 h-16 bg-primary border-4 border-black shadow-[4px_4px_0px_#000000] flex items-center justify-center text-3xl hover:bg-white hover:border-primary">
+    🥊
+  </button>
+</div>
+
+<!-- Login Modal -->
+<div id="login-modal" class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center hidden">
+  <div class="bg-surface border-4 border-[#333] p-10 w-full max-w-md shadow-[8px_8px_0px_#E6192B] relative">
+    <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-muted hover:text-primary">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <h2 class="font-display text-5xl mb-2 text-white">SE CONNECTER</h2>
+    <p class="text-muted text-sm uppercase tracking-widest mb-8">Accédez à votre espace membre</p>
+    <form onsubmit="handleLogin(event)" class="space-y-6">
+      <div>
+        <input class="w-full bg-transparent border-b-2 border-[#333] focus:border-primary py-3 text-white placeholder-muted text-lg font-bold uppercase tracking-wider focus:outline-none" type="email" placeholder="EMAIL" required/>
+      </div>
+      <div>
+        <input class="w-full bg-transparent border-b-2 border-[#333] focus:border-primary py-3 text-white placeholder-muted text-lg font-bold uppercase tracking-wider focus:outline-none" type="password" placeholder="MOT DE PASSE" required/>
+      </div>
+      <button type="submit" class="w-full font-display text-3xl bg-primary text-white py-4 border-4 border-primary hover:bg-white hover:text-black tracking-widest shadow-[4px_4px_0px_#000]">CONNEXION</button>
+      <p class="text-center text-muted text-sm">Pas encore membre ? <a href="contact.html" class="text-primary font-bold hover:underline">S'inscrire</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+// Mobile menu
+function toggleMenu() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('open');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(id, target, duration = 2000) {
+  const el = document.getElementById(id);
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.round(start) + (id === 'stat-annees' ? '' : '+');
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter('stat-membres', 1500);
+      animateCounter('stat-coachs', 12);
+      animateCounter('stat-cours', 30);
+      animateCounter('stat-annees', 14);
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+statsObserver.observe(document.getElementById('stat-membres'));
+
+// Chatbot
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+}
+
+const botReplies = {
+  'réserver boxe-hiit': 'Super choix ! Le Boxe-HIIT a lieu Lun/Mer/Ven à 07h00 et 18h30. <a href="contact.html" class="text-primary underline">RÉSERVEZ ICI →</a>',
+  'réserver kick boxing': 'Le Kick Boxing est disponible Lun/Mer/Ven soir à 18h30 et 20h00. <a href="contact.html" class="text-primary underline">RÉSERVEZ ICI →</a>',
+  'voir les tarifs': 'Tous nos programmes sont à <strong class="text-primary">45€/mois</strong> sans engagement. Accès illimité aux cours inclus. <a href="contact.html" class="text-primary underline">S\'INSCRIRE →</a>',
+};
+
+function addMessage(text, isUser = false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `flex flex-col gap-1 max-w-[85%] ${isUser ? 'self-end items-end' : 'self-start'}`;
+  div.innerHTML = `<div class="${isUser ? 'bg-primary text-white' : 'bg-surface border-2 border-[#333]'} p-3 text-xs font-body uppercase tracking-wider leading-relaxed">${text}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = 'typing';
+  div.className = 'flex flex-col gap-1 max-w-[85%] self-start';
+  div.innerHTML = '<div class="bg-surface border-2 border-[#333] p-3 flex items-center h-10"><span class="text-primary animate-flash text-lg leading-none">█</span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+function getBotReply(msg) {
+  const lower = msg.toLowerCase();
+  for (const [key, val] of Object.entries(botReplies)) {
+    if (lower.includes(key.split(' ')[0]) || lower.includes(key.split(' ').pop())) return val;
+  }
+  return 'Pour toute question, contactez-nous au <strong class="text-primary">+33 1 45 67 89 00</strong> ou <a href="contact.html" class="text-primary underline">via le formulaire →</a>';
+}
+
+function sendQuickReply(text) {
+  addMessage(text, true);
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage(getBotReply(text));
+  }, 800);
+}
+
+function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage(msg, true);
+  input.value = '';
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage(getBotReply(msg));
+  }, 800);
+}
+
+// Login Modal
+function openLoginModal() { document.getElementById('login-modal').classList.remove('hidden'); }
+function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+function handleLogin(e) {
+  e.preventDefault();
+  alert('Connexion simulée ! Dans une vraie app, vous seriez connecté.');
+  closeLoginModal();
+}
+document.getElementById('login-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeLoginModal();
+});
+</script>
+</body>
+</html>

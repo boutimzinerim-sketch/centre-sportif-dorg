@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ultimate Boxe-HIIT Protocol - Centre Sportif Dorg</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#E6192B",
+          "background-dark": "#131313",
+          "surface": "#121212",
+          "muted": "#666666",
+          "accent": "#0F52FF",
+        },
+        fontFamily: {
+          "display": ["Bebas Neue", "sans-serif"],
+          "body": ["Inter", "sans-serif"],
+        },
+        borderRadius: { "DEFAULT": "0px", "sm": "0px", "lg": "0px", "xl": "0px" },
+      },
+    },
+  }
+</script>
+<style>
+  body { background-color: #131313; color: #FFFFFF; font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Bebas Neue', cursive; text-transform: uppercase; }
+
+  /* Progress bar */
+  #reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: #E6192B;
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* TOC active state */
+  .toc-link { transition: none; }
+  .toc-link.active { border-left-color: #E6192B !important; background: rgba(230,25,43,0.15) !important; color: #FFFFFF !important; }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Chatbot */
+  #chatbot-window { display: none; }
+  #chatbot-window.open { display: flex; }
+  .chat-scroll::-webkit-scrollbar { width: 6px; }
+  .chat-scroll::-webkit-scrollbar-track { background: #000; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: #E6192B; }
+  @keyframes flash { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .animate-flash { animation: flash 1s steps(1) infinite; }
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<!-- Reading progress bar -->
+<div id="reading-progress" style="width: 0%"></div>
+
+<!-- Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b-4 border-[#333] bg-[#131313] px-6 py-4">
+  <a href="index.html" class="flex items-center gap-4 text-white">
+    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1; font-size: 28px;">sports_mma</span>
+    <span class="font-display text-xl tracking-widest">CS DORG</span>
+  </a>
+  <div class="hidden md:flex flex-1 justify-end gap-8">
+    <nav class="flex items-center gap-9">
+      <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary" href="index.html">Accueil</a>
+      <a class="text-primary text-sm font-bold uppercase tracking-widest border-b-2 border-primary pb-1" href="journal.html">Le Journal</a>
+      <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary" href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="font-display text-xl bg-primary text-white px-6 py-2 border-2 border-primary hover:bg-white hover:text-black tracking-widest">RÉSERVER</a>
+  </div>
+  <button onclick="toggleMenu()" class="md:hidden text-white">
+    <span class="material-symbols-outlined" style="font-size: 32px;">menu</span>
+  </button>
+</header>
+<div id="mobile-menu" class="flex-col border-t-2 border-[#333] px-6 py-4 gap-4 bg-[#131313] md:hidden sticky top-[73px] z-40">
+  <a href="index.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">ACCUEIL</a>
+  <a href="journal.html" class="font-display text-2xl text-primary tracking-widest">LE JOURNAL</a>
+  <a href="contact.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">CONTACT</a>
+</div>
+
+<!-- Breadcrumb -->
+<div class="px-6 md:px-12 py-4 max-w-7xl mx-auto">
+  <nav class="flex items-center gap-2 text-muted text-sm font-bold uppercase tracking-wider">
+    <a href="index.html" class="hover:text-primary">Accueil</a>
+    <span class="material-symbols-outlined text-sm">chevron_right</span>
+    <a href="journal.html" class="hover:text-primary">Le Journal</a>
+    <span class="material-symbols-outlined text-sm">chevron_right</span>
+    <span class="text-white">Boxe-HIIT Protocol</span>
+  </nav>
+</div>
+
+<!-- Hero -->
+<div class="relative w-full h-[500px] border-b-8 border-primary">
+  <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=1920&q=80')] bg-cover bg-center grayscale"></div>
+  <div class="absolute inset-0 bg-black/80 flex flex-col justify-end p-6 md:p-12 lg:p-16 max-w-7xl mx-auto w-full">
+    <div class="inline-block bg-primary text-white px-3 py-1 font-display text-xl mb-4 self-start tracking-wider shadow-[4px_4px_0px_#000]">TECHNIQUE &amp; PROTOCOL</div>
+    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-[0.9] tracking-wide drop-shadow-[4px_4px_0px_#E6192B] max-w-4xl">
+      THE ULTIMATE BOXE-HIIT PROTOCOL
+    </h1>
+  </div>
+</div>
+
+<!-- Content + Sidebar -->
+<main class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col lg:flex-row gap-16 items-start w-full">
+
+  <!-- Article -->
+  <article class="flex-1 max-w-[65ch] w-full" id="article-content">
+    <!-- Meta -->
+    <div class="flex flex-wrap gap-6 border-b-4 border-[#333] pb-6 mb-10 font-display text-xl tracking-wider text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">person</span>
+        <span>BY COACH DORG</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">calendar_today</span>
+        <span>OCTOBER 24, 2024</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">timer</span>
+        <span>8 MIN READ</span>
+      </div>
+    </div>
+
+    <p class="text-lg leading-relaxed mb-6 text-slate-300 font-medium">
+      Forget the treadmills. Forget the gentle stretching. The Boxe-HIIT protocol is designed to strip away the unnecessary and focus entirely on raw power, cardiovascular endurance, and mental toughness. This is where you find out what you're actually made of.
+    </p>
+
+    <h2 class="font-display text-4xl text-white mt-16 mb-8 border-l-8 border-primary pl-4 uppercase leading-none" id="warmup">WARMUP &amp; MINDSET</h2>
+    <p class="text-lg leading-relaxed mb-6 text-slate-300">
+      Before you even touch the wraps, your mind needs to be in the room. The warmup isn't just to get blood flowing — it's a physical transition from the outside world into the void of the gym. We start with 3 minutes of aggressive shadowboxing, focusing purely on footwork and snapping the jab.
+    </p>
+    <p class="text-lg leading-relaxed mb-6 text-slate-300">
+      Then comes jump rope: 5 minutes continuous, no stopping. If you miss, restart the clock. This is the first mental test of the session. How you handle failure in warmup tells you everything about how you'll handle it in the ring.
+    </p>
+
+    <!-- Pull quote -->
+    <blockquote class="my-16 border-4 border-primary p-8 md:p-12 bg-black relative shadow-[8px_8px_0px_#E6192B]">
+      <span class="material-symbols-outlined absolute -top-8 -left-6 text-6xl text-primary bg-[#131313] px-2" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+      <p class="font-display text-4xl md:text-5xl leading-[1.1] text-white uppercase tracking-widest m-0">
+        SANG. SUEUR. SUCCÈS.<br/>LE RESTE N'EST QU'UNE EXCUSE.
+      </p>
+    </blockquote>
+
+    <h2 class="font-display text-4xl text-white mt-16 mb-8 border-l-8 border-primary pl-4 uppercase leading-none" id="circuit">THE HEAVY BAG CIRCUIT</h2>
+    <p class="text-lg leading-relaxed mb-6 text-slate-300">
+      The core of the protocol. 5 rounds. 3 minutes per round. 30 seconds of absolute rest. Do not pace yourself. The goal is to empty the tank in the last 45 seconds of every single round.
+    </p>
+
+    <!-- Image block -->
+    <div class="my-12 border-4 border-[#333] p-2 bg-black relative group">
+      <div class="absolute top-4 right-4 bg-primary text-white font-display px-2 py-1 z-10 text-lg shadow-[2px_2px_0px_#000]">FIG 1. THE STRIKE</div>
+      <img class="w-full h-auto grayscale group-hover:grayscale-0 aspect-[16/9] object-cover" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=900&q=80" alt="Boxer striking heavy bag"/>
+    </div>
+
+    <ul class="list-none space-y-4 mb-8 text-lg text-slate-300">
+      <li class="flex items-start gap-3 border-l-4 border-[#333] pl-4 py-2">
+        <span class="material-symbols-outlined text-primary mt-1">chevron_right</span>
+        <div><strong class="text-white font-display text-xl tracking-wide">ROUND 1:</strong> Jab/Cross isolation. Speed over power. Focus on technique.</div>
+      </li>
+      <li class="flex items-start gap-3 border-l-4 border-[#333] pl-4 py-2">
+        <span class="material-symbols-outlined text-primary mt-1">chevron_right</span>
+        <div><strong class="text-white font-display text-xl tracking-wide">ROUND 2:</strong> Inside fighting. Hooks and uppercuts. Stay tight to the bag.</div>
+      </li>
+      <li class="flex items-start gap-3 border-l-4 border-[#333] pl-4 py-2">
+        <span class="material-symbols-outlined text-primary mt-1">chevron_right</span>
+        <div><strong class="text-white font-display text-xl tracking-wide">ROUND 3:</strong> Power single shots. Reset after every strike. Max output.</div>
+      </li>
+      <li class="flex items-start gap-3 border-l-4 border-[#333] pl-4 py-2">
+        <span class="material-symbols-outlined text-primary mt-1">chevron_right</span>
+        <div><strong class="text-white font-display text-xl tracking-wide">ROUND 4:</strong> Combination work: 1-2-3-2. Repeat until failure.</div>
+      </li>
+      <li class="flex items-start gap-3 border-l-4 border-[#333] pl-4 py-2">
+        <span class="material-symbols-outlined text-primary mt-1">chevron_right</span>
+        <div><strong class="text-white font-display text-xl tracking-wide">ROUND 5:</strong> Full freestyle. Every weapon, every angle. Leave nothing.</div>
+      </li>
+    </ul>
+
+    <h2 class="font-display text-4xl text-white mt-16 mb-8 border-l-8 border-primary pl-4 uppercase leading-none" id="cooldown">COOL-DOWN &amp; RECOVERY</h2>
+    <p class="text-lg leading-relaxed mb-6 text-slate-300">
+      You don't just stop. You control the descent. 5 minutes of slow rope work followed by static holds. This is where the mental conditioning cements itself. The body is screaming, but you stay methodical.
+    </p>
+    <p class="text-lg leading-relaxed mb-12 text-slate-300">
+      Finish with 10 minutes of static stretching. Hip flexors, shoulders, chest. These are your most stressed areas in a boxing session. Ignore them and pay the price in injury.
+    </p>
+
+    <!-- Share section -->
+    <div class="border-t-4 border-[#333] pt-8 mt-12">
+      <h3 class="font-display text-2xl tracking-widest mb-4">PARTAGER CET ARTICLE</h3>
+      <div class="flex gap-4">
+        <button onclick="copyLink()" class="bg-surface border-2 border-[#333] px-4 py-2 font-bold uppercase tracking-wider text-sm hover:border-white hover:text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">link</span> COPIER LE LIEN
+        </button>
+        <button class="bg-surface border-2 border-[#333] px-4 py-2 font-bold uppercase tracking-wider text-sm hover:border-white hover:text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">share</span> PARTAGER
+        </button>
+      </div>
+    </div>
+
+    <!-- Next / Prev -->
+    <div class="grid grid-cols-2 gap-4 mt-12 border-t-4 border-[#333] pt-8">
+      <a href="journal.html" class="group bg-surface border-4 border-[#333] p-4 hover:border-white">
+        <div class="text-muted text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">arrow_back</span> ARTICLE PRÉCÉDENT
+        </div>
+        <div class="font-display text-xl text-white group-hover:text-primary">TOUS LES ARTICLES</div>
+      </a>
+      <a href="contact.html" class="group bg-primary border-4 border-primary p-4 hover:bg-white hover:border-white text-right">
+        <div class="text-black/70 text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-1 justify-end">
+          PASSER À L'ACTION <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </div>
+        <div class="font-display text-xl text-black group-hover:text-primary">S'INSCRIRE AU COURS</div>
+      </a>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 space-y-8">
+    <!-- TOC -->
+    <div class="flex flex-col gap-4 bg-surface p-6 border-4 border-[#333] shadow-[8px_8px_0px_#E6192B]">
+      <div class="flex gap-3 items-center border-b-4 border-primary pb-4">
+        <span class="material-symbols-outlined text-white text-3xl">segment</span>
+        <h3 class="font-display text-2xl tracking-widest pt-1">ON THIS PAGE</h3>
+      </div>
+      <nav class="flex flex-col gap-1">
+        <a class="toc-link flex items-center gap-3 px-3 py-3 border-l-4 border-primary bg-primary/20 hover:bg-primary/30 group" href="#warmup" id="toc-warmup">
+          <span class="material-symbols-outlined text-primary text-sm">fiber_manual_record</span>
+          <p class="font-display text-lg tracking-wider pt-1">WARMUP &amp; MINDSET</p>
+        </a>
+        <a class="toc-link flex items-center gap-3 px-3 py-3 border-l-4 border-transparent hover:border-[#333] hover:bg-black/50 group" href="#circuit" id="toc-circuit">
+          <span class="material-symbols-outlined text-muted text-sm">fiber_manual_record</span>
+          <p class="text-muted group-hover:text-white font-display text-lg tracking-wider pt-1">THE HEAVY BAG CIRCUIT</p>
+        </a>
+        <a class="toc-link flex items-center gap-3 px-3 py-3 border-l-4 border-transparent hover:border-[#333] hover:bg-black/50 group" href="#cooldown" id="toc-cooldown">
+          <span class="material-symbols-outlined text-muted text-sm">fiber_manual_record</span>
+          <p class="text-muted group-hover:text-white font-display text-lg tracking-wider pt-1">COOL-DOWN</p>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar CTA -->
+    <div class="bg-black border-4 border-[#333] p-6 text-center flex flex-col items-center">
+      <span class="material-symbols-outlined text-5xl text-primary mb-4">sports_mma</span>
+      <h4 class="font-display text-3xl text-white mb-2 tracking-widest">PRÊT POUR LE RING ?</h4>
+      <p class="text-muted text-sm mb-6 uppercase tracking-wider font-bold">Stop reading. Start hitting.</p>
+      <a href="contact.html" class="w-full bg-primary text-white font-display text-2xl py-4 hover:bg-white hover:text-black hover:shadow-[4px_4px_0px_#E6192B] block text-center tracking-widest">
+        RÉSERVER UN COURS
+      </a>
+    </div>
+
+    <!-- Related articles -->
+    <div class="bg-surface border-4 border-[#333] p-6">
+      <h4 class="font-display text-2xl text-white tracking-widest mb-4 border-b-2 border-[#333] pb-3">AUSSI À LIRE</h4>
+      <div class="space-y-4">
+        <a href="article.html" class="flex gap-3 group border-b border-[#333] pb-4">
+          <div class="w-16 h-16 bg-[#333] shrink-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=100&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0" alt="nutrition"/>
+          </div>
+          <div>
+            <span class="text-primary text-xs font-bold uppercase tracking-widest">NUTRITION</span>
+            <p class="text-white font-display text-lg leading-tight group-hover:text-primary">CARBURANT DE COMBAT</p>
+          </div>
+        </a>
+        <a href="article.html" class="flex gap-3 group">
+          <div class="w-16 h-16 bg-[#333] shrink-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=100&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0" alt="technique"/>
+          </div>
+          <div>
+            <span class="text-primary text-xs font-bold uppercase tracking-widest">TECHNIQUE</span>
+            <p class="text-white font-display text-lg leading-tight group-hover:text-primary">ERREURS AU SAC</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- AI Chatbot -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+  <div id="chatbot-window" class="flex-col w-[340px] h-[480px] bg-black border-4 border-[#333] shadow-[8px_8px_0px_#E6192B]">
+    <div class="h-14 border-b-4 border-[#333] bg-surface flex items-center justify-between px-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">🥊</span>
+        <h2 class="font-display text-xl tracking-wider pt-1">AI COMBAT BOT</h2>
+      </div>
+      <button onclick="toggleChat()" class="text-muted hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 flex flex-col gap-4" style="height: calc(480px - 56px - 68px);">
+      <div class="flex flex-col gap-1 max-w-[85%] self-start">
+        <div class="bg-surface border-2 border-[#333] p-3 text-xs font-body uppercase tracking-wider leading-relaxed">
+          TU LIS LE PROTOCOLE BOXE-HIIT. PRÊT À LE TESTER EN VRAI ?
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 self-start w-full pr-6">
+        <button onclick="sendQuickReply('Oui, je veux réserver')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">OUI, JE VEUX RÉSERVER</button>
+      </div>
+    </div>
+    <div class="p-3 border-t-4 border-[#333] shrink-0">
+      <form onsubmit="sendMessage(event)" class="flex gap-2">
+        <input id="chat-input" class="flex-1 bg-transparent border-b-2 border-[#333] focus:border-primary px-0 py-2 text-xs font-body uppercase tracking-wider text-white placeholder-muted focus:outline-none" placeholder="TAPER VOTRE MESSAGE..." type="text"/>
+        <button type="submit" class="w-10 h-10 bg-primary flex items-center justify-center hover:bg-white hover:text-black shrink-0">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <button onclick="toggleChat()" class="w-16 h-16 bg-primary border-4 border-black shadow-[4px_4px_0px_#000000] flex items-center justify-center text-3xl hover:bg-white hover:border-primary">
+    🥊
+  </button>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// Reading progress bar
+window.addEventListener('scroll', () => {
+  const article = document.getElementById('article-content');
+  const windowH = window.innerHeight;
+  const docH = article.offsetHeight;
+  const scrollTop = window.scrollY - article.offsetTop + windowH;
+  const progress = Math.min(Math.max((scrollTop / (docH + windowH)) * 100, 0), 100);
+  document.getElementById('reading-progress').style.width = progress + '%';
+
+  // Update TOC active state
+  const sections = ['warmup', 'circuit', 'cooldown'];
+  let current = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY + 120 >= el.offsetTop) current = id;
+  });
+  sections.forEach(id => {
+    const link = document.getElementById('toc-' + id);
+    if (link) link.classList.toggle('active', id === current);
+  });
+});
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    alert('Lien copié dans le presse-papiers !');
+  });
+}
+
+// Chatbot
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+}
+
+function addMessage(text, isUser = false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `flex flex-col gap-1 max-w-[85%] ${isUser ? 'self-end items-end' : 'self-start'}`;
+  div.innerHTML = `<div class="${isUser ? 'bg-primary text-white' : 'bg-surface border-2 border-[#333]'} p-3 text-xs font-body uppercase tracking-wider leading-relaxed">${text}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = 'typing';
+  div.className = 'flex flex-col gap-1 max-w-[85%] self-start';
+  div.innerHTML = '<div class="bg-surface border-2 border-[#333] p-3 flex items-center h-10"><span class="text-primary animate-flash text-lg leading-none">█</span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const t = document.getElementById('typing'); if (t) t.remove();
+}
+
+function sendQuickReply(text) {
+  addMessage(text, true);
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage('Parfait ! Direction le formulaire → <a href="contact.html" class="text-primary underline">INSCRIPTION →</a>');
+  }, 800);
+}
+
+function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage(msg, true);
+  input.value = '';
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage('Pour toute info : <strong class="text-primary">+33 1 45 67 89 00</strong> ou <a href="contact.html" class="text-primary underline">formulaire →</a>');
+  }, 800);
+}
+</script>
+</body>
+</html>

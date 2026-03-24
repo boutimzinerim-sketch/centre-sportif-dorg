@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Centre Sportif Dorg - Le Journal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#E6192B",
+          "background-dark": "#000000",
+          "surface": "#121212",
+          "muted": "#666666",
+          "accent": "#0F52FF",
+        },
+        fontFamily: {
+          "display": ["Bebas Neue", "sans-serif"],
+          "body": ["Inter", "sans-serif"],
+        },
+        borderRadius: { "DEFAULT": "0px", "sm": "0px", "lg": "0px", "xl": "0px" },
+      },
+    },
+  }
+</script>
+<style>
+  body { background-color: #000000; color: #FFFFFF; font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Bebas Neue', cursive; text-transform: uppercase; }
+
+  .brutalist-grid {
+    display: grid;
+    gap: 2px;
+    background-color: #333333;
+    border: 2px solid #333333;
+  }
+  .brutalist-item { background-color: #121212; }
+
+  .grayscale-hover img { filter: grayscale(100%); }
+  .grayscale-hover:hover img { filter: grayscale(0%); }
+
+  .article-card { transition: none; }
+  .article-card:hover { border-color: #FFFFFF; }
+
+  /* Filter tabs */
+  .filter-tab { cursor: pointer; transition: none; }
+  .filter-tab.active { color: #FFFFFF; border-bottom: 4px solid #E6192B; }
+  .filter-tab:not(.active) { color: #666666; }
+  .filter-tab:hover { color: #FFFFFF; }
+
+  /* Mobile menu */
+  #mobile-menu { display: none; }
+  #mobile-menu.open { display: flex; }
+
+  /* Chatbot */
+  #chatbot-window { display: none; }
+  #chatbot-window.open { display: flex; }
+  .chat-scroll::-webkit-scrollbar { width: 6px; }
+  .chat-scroll::-webkit-scrollbar-track { background: #000; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: #E6192B; }
+  @keyframes flash { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .animate-flash { animation: flash 1s steps(1) infinite; }
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<!-- Navigation -->
+<div class="relative flex w-full flex-col z-50 border-b-4 border-surface sticky top-0 bg-black">
+  <header class="flex items-center justify-between whitespace-nowrap px-6 py-4 md:px-10">
+    <a href="index.html" class="flex items-center gap-4 text-white">
+      <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1; font-size: 32px;">sports_mma</span>
+      <h2 class="font-display text-2xl tracking-widest pt-1">CS DORG</h2>
+    </a>
+    <div class="hidden md:flex flex-1 justify-end gap-8">
+      <nav class="flex items-center gap-9">
+        <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary py-1" href="index.html">Accueil</a>
+        <a class="text-primary text-sm font-bold uppercase tracking-widest border-b-4 border-primary py-1" href="journal.html">Le Journal</a>
+        <a class="text-white text-sm font-bold uppercase tracking-widest hover:text-primary py-1" href="contact.html">Contact</a>
+      </nav>
+      <div class="flex gap-4">
+        <a href="contact.html" class="font-display text-xl bg-primary text-white px-6 py-2 border-2 border-primary hover:bg-white hover:text-black tracking-widest">S'INSCRIRE</a>
+      </div>
+    </div>
+    <button onclick="toggleMenu()" class="md:hidden text-white">
+      <span class="material-symbols-outlined" style="font-size: 32px;">menu</span>
+    </button>
+  </header>
+  <div id="mobile-menu" class="flex-col border-t-2 border-surface px-6 py-4 gap-4 bg-black md:hidden">
+    <a href="index.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">ACCUEIL</a>
+    <a href="journal.html" class="font-display text-2xl text-primary tracking-widest">LE JOURNAL</a>
+    <a href="contact.html" class="font-display text-2xl text-white tracking-widest hover:text-primary">CONTACT</a>
+  </div>
+</div>
+
+<!-- Page Header -->
+<div class="px-6 md:px-10 pt-16 pb-8 max-w-[1440px] mx-auto w-full">
+  <h1 class="text-white text-6xl md:text-[120px] font-display leading-none uppercase mb-8">LE JOURNAL</h1>
+  <!-- Category Filter -->
+  <div class="flex flex-wrap border-b-4 border-[#333333] gap-8 pb-0">
+    <span class="filter-tab active font-display text-xl md:text-2xl tracking-widest uppercase pb-3" data-filter="all" onclick="filterArticles('all', this)">TOUT</span>
+    <span class="filter-tab font-display text-xl md:text-2xl tracking-widest uppercase pb-3" data-filter="nutrition" onclick="filterArticles('nutrition', this)">NUTRITION</span>
+    <span class="filter-tab font-display text-xl md:text-2xl tracking-widest uppercase pb-3" data-filter="technique" onclick="filterArticles('technique', this)">TECHNIQUE</span>
+    <span class="filter-tab font-display text-xl md:text-2xl tracking-widest uppercase pb-3" data-filter="mindset" onclick="filterArticles('mindset', this)">MINDSET</span>
+  </div>
+</div>
+
+<!-- Brutalist Grid -->
+<div class="px-6 md:px-10 pb-24 max-w-[1440px] mx-auto w-full">
+  <div class="brutalist-grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 w-full" id="articles-grid">
+
+    <!-- Featured Post -->
+    <a class="brutalist-item article-card grayscale-hover group flex flex-col md:col-span-2 md:row-span-2 relative min-h-[400px] xl:min-h-[600px] border-4 border-transparent hover:border-white" href="article.html" data-category="technique">
+      <img alt="Boxer wrapping hands" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=80"/>
+      <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20"></div>
+      <div class="relative z-10 flex flex-col justify-end h-full p-8">
+        <span class="bg-primary text-white text-sm font-body font-bold uppercase tracking-widest px-3 py-1 self-start mb-4">TECHNIQUE ⭐ FEATURED</span>
+        <h2 class="text-white text-4xl md:text-5xl font-display uppercase leading-none">L'ART DU K.O. : DÉCONSTRUCTION D'UN CROCHET PARFAIT</h2>
+        <p class="text-white font-body mt-4 max-w-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">Analyse biomécanique du coup le plus dévastateur en boxe. Apprenez à transférer la puissance du sol jusqu'à l'impact.</p>
+        <span class="mt-4 inline-flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm group-hover:underline">LIRE L'ARTICLE <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+      </div>
+    </a>
+
+    <!-- Post 1 - Nutrition -->
+    <a class="brutalist-item article-card grayscale-hover group flex flex-col relative p-6 border-4 border-transparent hover:border-white min-h-[300px]" href="article.html" data-category="nutrition">
+      <div class="h-1/2 w-full mb-4 overflow-hidden bg-surface relative">
+        <img alt="High protein meal" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80"/>
+      </div>
+      <div class="flex-grow flex flex-col justify-between">
+        <div>
+          <span class="text-primary text-xs font-body font-bold uppercase tracking-widest mb-2 block">NUTRITION</span>
+          <h3 class="text-white text-2xl md:text-3xl font-display uppercase leading-tight">CARBURANT DE COMBAT</h3>
+          <p class="text-muted text-sm mt-2 leading-relaxed">Les aliments qui maximisent votre performance au ring et accélèrent la récupération.</p>
+        </div>
+        <p class="text-muted text-sm font-body uppercase tracking-wider mt-4 group-hover:text-accent flex items-center gap-1">LIRE L'ARTICLE <span class="material-symbols-outlined text-sm">arrow_forward</span></p>
+      </div>
+    </a>
+
+    <!-- Post 2 - Mindset (text only) -->
+    <a class="brutalist-item article-card group flex flex-col relative p-6 border-4 border-transparent hover:border-white bg-surface min-h-[300px]" href="article.html" data-category="mindset">
+      <div class="flex-grow flex flex-col justify-center p-4">
+        <span class="text-primary text-xs font-body font-bold uppercase tracking-widest mb-4">MINDSET</span>
+        <h3 class="text-white text-4xl font-display uppercase leading-tight mb-6">"LA DOULEUR N'EST QU'UNE INFORMATION."</h3>
+        <p class="text-muted text-sm leading-relaxed mb-4">L'interview exclusive avec le Champion du Monde Marc Dupont sur la psychologie du combattant.</p>
+        <p class="text-muted text-sm font-body uppercase tracking-wider group-hover:text-accent flex items-center gap-1">LIRE L'INTERVIEW <span class="material-symbols-outlined text-sm">arrow_forward</span></p>
+      </div>
+    </a>
+
+    <!-- Post 3 - Technique -->
+    <a class="brutalist-item article-card grayscale-hover group flex flex-col relative p-6 border-4 border-transparent hover:border-white min-h-[300px]" href="article.html" data-category="technique">
+      <div class="h-1/2 w-full mb-4 overflow-hidden bg-surface relative">
+        <img alt="Heavy bag training" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80"/>
+      </div>
+      <div class="flex-grow flex flex-col justify-between">
+        <div>
+          <span class="text-primary text-xs font-body font-bold uppercase tracking-widest mb-2 block">TECHNIQUE</span>
+          <h3 class="text-white text-2xl md:text-3xl font-display uppercase leading-tight">TRAVAIL AU SAC : LES ERREURS FATALES</h3>
+          <p class="text-muted text-sm mt-2 leading-relaxed">Les 5 erreurs que font 90% des boxeurs débutants et comment les corriger.</p>
+        </div>
+        <p class="text-muted text-sm font-body uppercase tracking-wider mt-4 group-hover:text-accent flex items-center gap-1">LIRE L'ARTICLE <span class="material-symbols-outlined text-sm">arrow_forward</span></p>
+      </div>
+    </a>
+
+    <!-- Post 4 - CTA card -->
+    <a class="brutalist-item article-card group flex flex-col relative p-6 border-4 border-transparent hover:border-white bg-primary min-h-[300px]" href="contact.html" data-category="all">
+      <div class="flex-grow flex flex-col justify-center p-4">
+        <h3 class="text-white text-4xl font-display uppercase leading-tight mb-4">REJOIGNEZ LE CAMP D'ENTRAÎNEMENT</h3>
+        <p class="text-black font-body font-bold mb-8">Nouveau programme intensif sur 6 semaines. Places très limitées.</p>
+        <span class="inline-block bg-black text-white text-center font-display text-2xl py-3 px-6 hover:bg-white hover:text-black">DÉCOUVRIR →</span>
+      </div>
+    </a>
+
+    <!-- Post 5 - Nutrition -->
+    <a class="brutalist-item article-card grayscale-hover group flex flex-col relative p-6 border-4 border-transparent hover:border-white min-h-[300px]" href="article.html" data-category="nutrition">
+      <div class="h-1/2 w-full mb-4 overflow-hidden bg-surface relative">
+        <img alt="Smoothie bowl" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=600&q=80"/>
+      </div>
+      <div class="flex-grow flex flex-col justify-between">
+        <div>
+          <span class="text-primary text-xs font-body font-bold uppercase tracking-widest mb-2 block">NUTRITION</span>
+          <h3 class="text-white text-2xl font-display uppercase leading-tight">RÉCUPÉRATION : LE PROTOCOLE POST-COMBAT</h3>
+        </div>
+        <p class="text-muted text-sm font-body uppercase tracking-wider mt-4 group-hover:text-accent flex items-center gap-1">LIRE <span class="material-symbols-outlined text-sm">arrow_forward</span></p>
+      </div>
+    </a>
+
+    <!-- Post 6 - Mindset -->
+    <a class="brutalist-item article-card group flex flex-col relative p-6 border-4 border-transparent hover:border-white bg-[#0a0a0a] min-h-[300px]" href="article.html" data-category="mindset">
+      <div class="flex-grow flex flex-col justify-center">
+        <span class="text-primary text-xs font-body font-bold uppercase tracking-widest mb-4">MINDSET</span>
+        <h3 class="text-white text-4xl font-display uppercase leading-tight mb-4">VISUALISATION : L'ARME SECRÈTE DES CHAMPIONS</h3>
+        <p class="text-muted text-sm leading-relaxed mb-4">Comment les athlètes d'élite utilisent leur esprit pour dominer avant même de monter sur le ring.</p>
+        <p class="text-muted text-sm font-body uppercase tracking-wider group-hover:text-accent flex items-center gap-1">LIRE <span class="material-symbols-outlined text-sm">arrow_forward</span></p>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- No results message -->
+  <div id="no-results" class="hidden w-full py-32 flex justify-center items-center border-4 border-[#333] mt-2 bg-surface">
+    <h2 class="text-muted text-[64px] font-display uppercase">AUCUN ARTICLE.</h2>
+  </div>
+
+  <!-- Load more -->
+  <div class="text-center mt-12">
+    <button onclick="loadMore()" class="font-display text-3xl bg-surface text-white px-12 py-4 border-4 border-[#333] hover:border-white hover:shadow-[8px_8px_0px_#E6192B] tracking-widest">
+      CHARGER PLUS D'ARTICLES
+    </button>
+  </div>
+</div>
+
+<!-- AI Chatbot -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+  <div id="chatbot-window" class="flex-col w-[340px] h-[480px] bg-black border-4 border-[#333] shadow-[8px_8px_0px_#E6192B]">
+    <div class="h-14 border-b-4 border-[#333] bg-surface flex items-center justify-between px-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-xl">🥊</span>
+        <h2 class="font-display text-xl tracking-wider pt-1">AI COMBAT BOT</h2>
+      </div>
+      <button onclick="toggleChat()" class="text-muted hover:text-primary">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto chat-scroll p-4 flex flex-col gap-4" style="height: calc(480px - 56px - 68px);">
+      <div class="flex flex-col gap-1 max-w-[85%] self-start">
+        <div class="bg-surface border-2 border-[#333] p-3 text-xs font-body uppercase tracking-wider leading-relaxed">
+          TU LIS LE JOURNAL ? BON CHOIX. JE PEUX AUSSI T'AIDER À RÉSERVER UN COURS.
+        </div>
+      </div>
+      <div class="flex flex-col gap-2 self-start w-full pr-6">
+        <button onclick="sendQuickReply('Réserver un cours')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">RÉSERVER UN COURS</button>
+        <button onclick="sendQuickReply('Voir les tarifs')" class="text-left bg-transparent border-2 border-white p-2 text-xs font-bold uppercase tracking-wider hover:bg-white hover:text-black">VOIR LES TARIFS</button>
+      </div>
+    </div>
+    <div class="p-3 border-t-4 border-[#333] shrink-0">
+      <form onsubmit="sendMessage(event)" class="flex gap-2">
+        <input id="chat-input" class="flex-1 bg-transparent border-b-2 border-[#333] focus:border-primary px-0 py-2 text-xs font-body uppercase tracking-wider text-white placeholder-muted focus:outline-none" placeholder="TAPER VOTRE MESSAGE..." type="text"/>
+        <button type="submit" class="w-10 h-10 bg-primary flex items-center justify-center hover:bg-white hover:text-black shrink-0">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <button onclick="toggleChat()" class="w-16 h-16 bg-primary border-4 border-black shadow-[4px_4px_0px_#000000] flex items-center justify-center text-3xl hover:bg-white hover:border-primary">
+    🥊
+  </button>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+function filterArticles(category, el) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+
+  const items = document.querySelectorAll('#articles-grid [data-category]');
+  let visible = 0;
+  items.forEach(item => {
+    if (category === 'all' || item.dataset.category === category) {
+      item.style.display = '';
+      visible++;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+  document.getElementById('no-results').classList.toggle('flex', visible === 0);
+}
+
+function loadMore() {
+  alert('Plus d\'articles en cours de chargement... (fonctionnalité à connecter au backend)');
+}
+
+// Chatbot
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+}
+
+function addMessage(text, isUser = false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `flex flex-col gap-1 max-w-[85%] ${isUser ? 'self-end items-end' : 'self-start'}`;
+  div.innerHTML = `<div class="${isUser ? 'bg-primary text-white' : 'bg-surface border-2 border-[#333]'} p-3 text-xs font-body uppercase tracking-wider leading-relaxed">${text}</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addTypingIndicator() {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = 'typing';
+  div.className = 'flex flex-col gap-1 max-w-[85%] self-start';
+  div.innerHTML = '<div class="bg-surface border-2 border-[#333] p-3 flex items-center h-10"><span class="text-primary animate-flash text-lg leading-none">█</span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const t = document.getElementById('typing'); if (t) t.remove();
+}
+
+function sendQuickReply(text) {
+  addMessage(text, true);
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage('Super ! Pour réserver ou s\'inscrire → <a href="contact.html" class="text-primary underline">FORMULAIRE D\'INSCRIPTION →</a>');
+  }, 800);
+}
+
+function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMessage(msg, true);
+  input.value = '';
+  addTypingIndicator();
+  setTimeout(() => {
+    removeTypingIndicator();
+    addMessage('Pour toute question : <strong class="text-primary">+33 1 45 67 89 00</strong> ou <a href="contact.html" class="text-primary underline">via le formulaire →</a>');
+  }, 800);
+}
+</script>
+</body>
+</html>
